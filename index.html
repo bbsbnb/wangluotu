@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>施工进度计划工作台</title>
+<link rel="stylesheet" href="workbench.css">
+<script defer src="schedule.js"></script>
+<script defer src="charts.js"></script>
+<script defer src="ai-form.js"></script>
+<script defer src="workbench.js"></script>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="index.html" aria-label="工作台首页"><svg viewBox="0 0 38 38" width="35" height="35" aria-hidden="true"><g fill="#4778cc"><circle cx="19" cy="7" r="4"/><circle cx="12" cy="13" r="4"/><circle cx="26" cy="13" r="4"/><circle cx="19" cy="17" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/><circle cx="19" cy="31" r="4"/></g><g fill="#ed3448"><circle cx="6" cy="19" r="4"/><circle cx="32" cy="19" r="4"/><circle cx="19" cy="22" r="4"/></g></svg><strong>进度计划</strong></a>
+  <nav aria-label="工作区"><span class="current">进度计划</span><span title="独立模块">平面图</span><span title="独立模块">技术标</span></nav>
+  <button class="account" data-action="projects">本地项目 <span>▾</span></button>
+</header>
+<section class="top" aria-label="项目参数与视图">
+  <div class="parameters">
+    <input id="project-title" aria-label="项目名称" maxlength="120">
+    <label>开工日期 <input id="project-date" aria-label="开工日期" type="date"></label>
+    <label>总工期 <span class="number"><button data-action="days-minus" aria-label="减一天">−</button><input id="project-days" type="number" min="1" max="3000" aria-label="总工期"><button data-action="days-plus" aria-label="加一天">+</button></span> 天</label>
+  </div>
+  <div class="top-actions">
+    <button class="ai" data-action="ai">✦ AI 生成</button>
+    <div id="views" role="group" aria-label="图表视图">
+      <button data-view="network"><i>network</i>网络图</button><button data-view="gantt"><i>gantt</i>横道图</button><button data-view="slope"><i>slope</i>斜率图</button><button data-view="curve"><i>curve</i>曲线图</button><button data-view="plan"><i>plan</i>计划表</button>
+    </div>
+    <button data-action="settings"><i>settings</i>设置</button>
+    <button data-action="new"><i>new</i>新建</button>
+    <div class="split"><button data-action="save"><i>save</i>保存</button><button aria-label="保存选项" data-action="save-menu">▾</button></div>
+    <button class="primary" data-action="export"><i>export</i>导出</button>
+  </div>
+</section>
+<main class="workspace">
+  <aside id="panel" hidden></aside>
+  <section id="viewport" aria-label="进度计划画布" tabindex="0"><div id="diagram"></div></section>
+  <aside class="toolbar" aria-label="画布工具">
+    <h2>工具栏</h2>
+    <button data-tool="add"><i>add</i>添加</button><button data-tool="edit"><i>edit</i>修改</button><button data-tool="remove"><i>remove</i>删除</button><button data-tool="move"><i>move</i>调整</button><button data-tool="link"><i>link</i>拖拽</button><button data-tool="lane"><i>lane</i>空层</button>
+    <button data-action="zones"><i>edit</i>分区</button><button data-action="list"><i>panel</i>清单</button><button data-action="open"><i>open</i>打开</button>
+    <div class="tool-bottom"><button id="page-button" data-action="paginate"><i>panel</i>分页</button><button id="sort-button" data-action="sort"><i>sort</i>按分区</button><button data-action="more" aria-label="更多">•••</button></div>
+  </aside>
+</main>
+<footer>
+  <div id="status" aria-live="polite"></div>
+  <button id="previous" data-action="previous" hidden>上一页</button><span id="page-label" hidden></span><button id="next" data-action="next" hidden>下一页</button>
+  <div class="scale"><label>高度 <button data-action="height-minus" aria-label="降低行高">−</button><input type="range" id="height-range" min="0" max="122" aria-label="画布高度"><button data-action="height-plus" aria-label="增加行高">＋</button><input type="number" id="height-value" min="0" max="122" aria-label="行高数值"></label>
+  <label>宽度 <button data-action="width-minus" aria-label="缩小画布">−</button><input type="range" id="width-range" min="1" max="40" step="0.1" aria-label="画布宽度"><button data-action="width-plus" aria-label="放大画布">＋</button><input type="number" id="width-value" min="1" max="40" step="0.1" aria-label="每天像素"> px/天</label>
+  <button data-action="fit">适应窗口</button></div>
+</footer>
+<dialog id="dialog"><form id="dialog-form"><header><h2 id="dialog-title"></h2><button type="button" data-action="close" aria-label="关闭">×</button></header><div id="dialog-content"></div><div id="dialog-actions"></div></form></dialog>
+<div id="menu" hidden></div><div id="toast" role="status" hidden></div>
+<input type="file" id="open-file" accept=".json,.xls,.xml,.csv" hidden>
+</body>
+</html>
