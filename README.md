@@ -1,16 +1,13 @@
 # 施工进度计划工作台
-
-
-
-
-
+<p align="center">
+  <img src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E" alt="JS">
+  <img src="https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML">
+  <img src="https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white" alt="CSS">
+  <img src="https://img.shields.io/badge/施工进度工作台-green?style=for-the-badge" alt="工作台">
+  <img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="MIT">
+</p>
 
 > 网页版施工进度管理工具，基于 HTML + JavaScript + CSS 开发
-
-
-
-
-
 
 ## ✨ 项目简介
 本项目是施工进度计划工作台，支持进度图表展示、表单录入、日程调度，本地启动即可使用，无需复杂依赖。
@@ -34,5 +31,4 @@
 ## 📋 使用说明
 查看仓库内 `使用说明.txt`。
 
-## 📄 许可
 
